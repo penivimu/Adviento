@@ -100,14 +100,14 @@ window.ADV = {
       text: ['TODO: mensaje 1.']
     },
 
-    9: {
+    22: {
       type: 'puzzle',
       file: 'media/img/puzzle.jpeg',
       cols: 4,
       rows: 3,
       shuffleMoves: 5,
-      instruction: 'Reconstruye la fotografía',
-      success: '¡Lo has conseguido!',
+      instruction: 'Rebuild!',
+      success: 'this was difficult',
       successText: '❤️'
     },
 
@@ -231,14 +231,14 @@ window.ADV = {
       duration: 1.5
     },
 
-    22: {
+    9: {
       type: 'postit',
-      message: 'I miss you so much'
+      message: 'I miss you so much, i want to give you abrazo und beso❤️'
     },
 
     6: {
       type: 'postit',
-      message: '✈️'
+      message: 'you shall take ✈️'
     },
 
     24: {
