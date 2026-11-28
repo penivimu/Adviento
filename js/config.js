@@ -102,7 +102,7 @@ window.ADV = {
 
     9: {
       type: 'puzzle',
-      file: '/media/img/puzzle.jpeg',
+      file: 'media/img/puzzle.jpeg',
       cols: 4,
       rows: 3,
       shuffleMoves: 5,
