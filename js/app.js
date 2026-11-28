@@ -1168,17 +1168,17 @@
           const sourceRow = Math.floor(piece / cols);
           const sourceCol = piece % cols;
 
-          button.style.backgroundImage =
-            'url("' + d.file + '")';
+          button.style.backgroundImage = 'url("' + d.file + '")';
+
+          const pieceWidth = button.clientWidth;
+          const pieceHeight = button.clientHeight;
 
           button.style.backgroundSize =
-            (cols * 100) + '% ' + (rows * 100) + '%';
-
-          const x = sourceCol / (cols - 1) * 100;
-          const y = sourceRow / (rows - 1) * 100;
+            (pieceWidth * cols) + 'px ' + (pieceHeight * rows) + 'px';
 
           button.style.backgroundPosition =
-            x + '% ' + y + '%';
+            (-sourceCol * pieceWidth) + 'px ' +
+            (-sourceRow * pieceHeight) + 'px';
 
           button.setAttribute(
             'aria-label',
@@ -1242,6 +1242,7 @@
     const image = new Image();
 
     image.onload = () => {
+      board.style.aspectRatio = '16 / 9';
       board.classList.add('is-ready');
       draw();
     };
@@ -1259,4 +1260,156 @@
     b.appendChild(w);
   };
 
-})()
+  // ---------- Tipos de día que faltaban ----------
+
+  R.pending = (b, d) => {
+    const box = el('div', 'msg center');
+
+    box.appendChild(
+      el('h2', 'title', d.title || 'Próximamente')
+    );
+
+    box.appendChild(
+      el('p', 'p', d.nota || 'Este día todavía está por descubrir.')
+    );
+
+    b.appendChild(box);
+  };
+
+  R.video = (b, d) => {
+    const box = el('div', 'video');
+    const video = document.createElement('video');
+
+    video.src = d.file;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+
+    if (d.poster) video.poster = d.poster;
+
+    box.appendChild(video);
+
+    if (d.note) {
+      box.appendChild(el('p', 'note', d.note));
+    }
+
+    b.appendChild(box);
+
+    onClose(() => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+  };
+
+  R.cropped = (b, d) => {
+    const box = el('div', 'msg center');
+    const crop = el('div', 'crop');
+    const img = new Image();
+
+    img.src = d.file;
+    img.alt = 'Imagen recortada';
+
+    img.style.transform = `scale(${Number(d.zoom) || 1})`;
+    img.style.transformOrigin =
+      `${Number(d.x ?? 50)}% ${Number(d.y ?? 50)}%`;
+
+    crop.appendChild(img);
+    box.appendChild(crop);
+
+    if (d.question) {
+      box.appendChild(el('p', 'q', d.question));
+    }
+
+    b.appendChild(box);
+
+    answerBox(box, d);
+  };
+
+  R.ragebait = (b, d) => {
+    const box = el('div', 'msg center');
+    const fake = el('div', 'fake');
+    const content = el('div', '');
+
+    const bar = el('div', 'bar');
+    const progress = el('span', '');
+
+    bar.appendChild(progress);
+
+    const label = el('p', 'sub', 'Cargando...');
+
+    content.append(label, bar);
+    fake.appendChild(content);
+    box.appendChild(fake);
+    b.appendChild(box);
+
+    const duration = Math.max(1, Number(d.carga) || 3);
+    const wait = Math.max(0, Number(d.espera) || 0);
+
+    const start = Date.now();
+
+    const update = () => {
+      const elapsed = (Date.now() - start) / 1000;
+      const percentage = Math.min(99, elapsed / duration * 99);
+
+      progress.style.width = percentage + '%';
+
+      if (elapsed < duration) {
+        later(update, 100);
+      } else {
+        label.textContent = '99%';
+        later(() => {
+          label.textContent = d.final || 'Hoy no hay nada.';
+        }, wait * 1000);
+      }
+    };
+
+    later(update, 100);
+  };
+
+  // ---------- Inicialización ----------
+
+  function init() {
+    const title = $('#titulo');
+    const intro = $('#intro');
+    const introTitle = $('#introTitle');
+    const introText = $('#introText');
+    const introBtn = $('#introBtn');
+
+    if (title) {
+      title.textContent = C.titulo || 'Calendario de Adviento';
+    }
+
+    const welcome = C.intro || {};
+
+    introTitle.textContent = welcome.titulo || '';
+    introText.textContent = welcome.texto || '';
+    introBtn.textContent = welcome.boton || 'Entrar';
+
+    let alreadyVisited = false;
+
+    try {
+      alreadyVisited = localStorage.getItem(INTRO_KEY) === '1';
+    } catch (e) {}
+
+    if (alreadyVisited) {
+      intro.classList.add('out');
+    }
+
+    introBtn.addEventListener('click', () => {
+      intro.classList.add('out');
+
+      try {
+        localStorage.setItem(INTRO_KEY, '1');
+      } catch (e) {}
+    });
+
+    paint();
+    tick();
+
+    setInterval(tick, 1000);
+  }
+
+  init();
+
+})();

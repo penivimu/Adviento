@@ -102,9 +102,9 @@ window.ADV = {
 
     9: {
       type: 'puzzle',
-      file: 'media/img/puzzle.jpg',
-      cols: 6,
-      rows: 4,
+      file: '/media/img/puzzle.jpeg',
+      cols: 4,
+      rows: 3,
       shuffleMoves: 180,
       instruction: 'Reconstruye la fotografía',
       success: '¡Lo has conseguido!',
