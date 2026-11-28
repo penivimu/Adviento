@@ -167,21 +167,38 @@ window.ADV = {
     // Foto recortada: zoom y punto (x, y en %) de la zona que se ve al principio.
     15: {
       type: 'cropped',
-      file: 'media/img/15.jpg',
-      zoom: 6,
+      file: 'media/img/15-1.jpg',
+      revealFile: 'media/img/15.jpg',
+      zoom: 1,
       x: 50,
       y: 50,
       question: '¿Qué es?',
-      answer: ['respuesta'],
-      success: 'TODO: frase al acertar'
+      answer: ['Bellagio'],
+      success: 'soo easy for you'
     },
 
-    16: { type: 'pending', nota: 'Minijuego a acertar' },
+    16: {
+      type: 'cropped',
+      file: 'media/img/16-1.png',
+      revealFile: 'media/img/16.jpeg',
+      zoom: 1,
+      x: 50,
+      y: 50,
+      question: '¿Qué es?',
+      answer: ['Star'],
+      success: 'too smart'
+    },
 
     17: {
-      type: 'message',
-      mode: 'type',
-      text: ['TODO: mensaje 2.']
+      type: 'cropped',
+      file: 'media/img/17-1.png',
+      revealFile: 'media/img/17.jpeg',
+      zoom: 1,
+      x: 50,
+      y: 50,
+      question: '¿Qué es?',
+      answer: ['Koln','köln'],
+      success: 'too smart'
     },
 
     18: {
@@ -197,7 +214,11 @@ window.ADV = {
       note: ''
     },
 
-    20: { type: 'pending', nota: 'Interactivo a pensar' },
+    20: { 
+      type: 'photo',
+      file: 'media/img/20.gif',
+      caption: '' 
+    },
 
     21: {
       type: 'song',
@@ -210,7 +231,10 @@ window.ADV = {
       duration: 1.5
     },
 
-    22: { type: 'pending', nota: 'Por pensar' },
+    22: {
+      type: 'postit',
+      message: 'I miss you so much'
+    },
 
     23: { type: 'pending', nota: 'Día especial' },
 

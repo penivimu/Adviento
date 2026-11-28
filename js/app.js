@@ -1302,29 +1302,49 @@
     });
   };
 
+    
   R.cropped = (b, d) => {
-    const box = el('div', 'msg center');
-    const crop = el('div', 'crop');
+    const w = el('div', 'center');
+    const box = el('div', 'crop');
     const img = new Image();
 
+    img.alt = 'Fotografía misteriosa';
     img.src = d.file;
-    img.alt = 'Imagen recortada';
 
-    img.style.transform = `scale(${Number(d.zoom) || 1})`;
     img.style.transformOrigin =
-      `${Number(d.x ?? 50)}% ${Number(d.y ?? 50)}%`;
+      (d.x ?? 50) + '% ' + (d.y ?? 50) + '%';
 
-    crop.appendChild(img);
-    box.appendChild(crop);
+    img.style.transform = 'scale(' + (d.zoom || 5) + ')';
+
+    box.appendChild(img);
+    w.appendChild(box);
 
     if (d.question) {
-      box.appendChild(el('p', 'q', d.question));
+      w.appendChild(el('p', 'q', d.question));
     }
 
-    b.appendChild(box);
+    const reveal = () => {
+      box.innerHTML = '';
 
-    answerBox(box, d);
+      const real = new Image();
+      real.className = 'cropped-reveal';
+      real.alt = 'Fotografía completa';
+
+      real.onerror = () => {
+        box.appendChild(el('p', 'dev', 'No se encontró ' + d.revealFile));
+      };
+
+      real.src = d.revealFile;
+
+      box.appendChild(real);
+      box.classList.add('is-revealed');
+    };
+
+    answerBox(w, d, reveal);
+
+    b.appendChild(w);
   };
+
 
   R.ragebait = (b, d) => {
     const box = el('div', 'msg center');
@@ -1516,6 +1536,15 @@ R.mapPhoto = (b, d) => {
 
   section.append(img, label, coords);
   b.appendChild(section);
+};
+R.postit = (b, d) => {
+  const container = el('div', 'postit-container');
+  const note = el('div', 'postit');
+
+  note.textContent = d.message || '';
+
+  container.appendChild(note);
+  b.appendChild(container);
 };
 
 })();
