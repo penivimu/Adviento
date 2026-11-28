@@ -123,11 +123,16 @@ window.ADV = {
         'media/img/10-7.JPG',
         'media/img/10-8.JPG'
       ],
-      interval: 1500,
+      interval: 2500,
       title: 'Our little movie'
     },
 
-    11: { type: 'pending', nota: 'Mapa con lugares especiales' },
+    11: {
+      type: 'mapPhoto',
+      file: 'media/img/mapa.jpeg',
+      label: '⭐️',
+      coordinates: '51,96433° N, 7,61176° E'
+    },
 
     12: {
     type: 'song',
