@@ -1412,4 +1412,93 @@
 
   init();
 
+
+R.film = (b, d) => {
+  const files = d.photos || [];
+  if (!files.length) return;
+
+  const section = el('section', 'film');
+  const frame = el('div', 'film__frame');
+  const img = new Image();
+  const counter = el('p', 'film__counter');
+  const controls = el('div', 'film__controls');
+
+  let index = 0;
+  let playing = true;
+  let timer = null;
+
+  img.alt = 'Fotografía de la película';
+  img.src = files[0];
+
+  const previous = el('button', 'film__button', '‹');
+  const toggle = el('button', 'film__button', 'Ⅱ');
+  const next = el('button', 'film__button', '›');
+
+  previous.type = toggle.type = next.type = 'button';
+
+  const update = () => {
+    img.classList.add('film__changing');
+
+    setTimeout(() => {
+      img.src = files[index];
+      img.onload = () => img.classList.remove('film__changing');
+    }, 120);
+
+    counter.textContent =
+      String(index + 1).padStart(2, '0') +
+      ' / ' + String(files.length).padStart(2, '0');
+  };
+
+  const advance = (amount) => {
+    index = (index + amount + files.length) % files.length;
+    update();
+  };
+
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+
+  const start = () => {
+    stop();
+    timer = setInterval(() => advance(1), d.interval || 1500);
+    playing = true;
+    toggle.textContent = 'Ⅱ';
+  };
+
+  previous.onclick = () => advance(-1);
+  next.onclick = () => advance(1);
+
+  toggle.onclick = () => {
+    if (playing) {
+      stop();
+      playing = false;
+      toggle.textContent = '▶';
+    } else {
+      start();
+    }
+  };
+
+  img.onclick = () => advance(1);
+
+  frame.appendChild(img);
+  controls.append(previous, toggle, next);
+
+  section.append(
+    frame,
+    counter,
+    controls
+  );
+
+  if (d.title) {
+    section.prepend(el('h2', 'film__title', d.title));
+  }
+
+  b.appendChild(section);
+
+  start();
+  onClose(stop);
+};
+
+
 })();

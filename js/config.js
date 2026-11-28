@@ -105,16 +105,26 @@ window.ADV = {
       file: '/media/img/puzzle.jpeg',
       cols: 4,
       rows: 3,
-      shuffleMoves: 180,
+      shuffleMoves: 5,
       instruction: 'Reconstruye la fotografía',
       success: '¡Lo has conseguido!',
       successText: '❤️'
     },
 
     10: {
-      type: 'photo',
-      file: 'media/img/10.jpg',
-      caption: ''
+      type: 'film',
+      photos: [
+        'media/img/10-1.jpeg',
+        'media/img/10-2.jpeg',
+        'media/img/10-3.jpeg',
+        'media/img/10-4.JPG',
+        'media/img/10-5.JPG',
+        'media/img/10-6.JPG',
+        'media/img/10-7.JPG',
+        'media/img/10-8.JPG'
+      ],
+      interval: 1500,
+      title: 'Our little movie'
     },
 
     11: { type: 'pending', nota: 'Mapa con lugares especiales' },
@@ -132,7 +142,7 @@ window.ADV = {
 
     13: {
       type: 'video',
-      file: 'media/video/13.mp4',
+      file: 'media/video/13.MOV',
       poster: '',
       note: ''
     },
@@ -171,13 +181,13 @@ window.ADV = {
 
     18: {
       type: 'photo',
-      file: 'media/img/18.jpg',
+      file: 'media/img/18.gif',
       caption: ''
     },
 
     19: {
       type: 'video',
-      file: 'media/video/19.mp4',
+      file: 'media/video/19.MP4',
       poster: '',
       note: ''
     },

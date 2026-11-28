@@ -731,3 +731,74 @@ main { position: relative; z-index: 1; }
     padding: 2px;
   }
 }
+
+
+/* Cinta de cine antiguo */
+
+.film {
+  width: 100%;
+  max-width: 48rem;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.film__title {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+}
+
+.film__frame {
+  position: relative;
+  padding: 22px 0;
+  background: #17110e;
+  border-top: 3px dashed #b69a63;
+  border-bottom: 3px dashed #b69a63;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.film__frame img {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  cursor: pointer;
+  transition: opacity .2s, filter .2s;
+}
+
+.film__frame img.film__changing {
+  opacity: .2;
+  filter: sepia(1);
+}
+
+.film__counter {
+  color: var(--gold);
+  font-size: .8rem;
+  letter-spacing: .2em;
+  margin: 1rem 0;
+}
+
+.film__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.film__button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(201,162,39,.5);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.film__button:hover {
+  background: rgba(201,162,39,.15);
+}
