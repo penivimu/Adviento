@@ -68,7 +68,7 @@ window.ADV = {
     },
 
     // Día en blanco camuflado: parece un vídeo, carga hasta el 99 % y se queda ahí.
-    5: {
+    7: {
       type: 'ragebait',
       variant: 'video',
       carga: 3,      // segundos hasta llegar al 99 %
@@ -76,14 +76,14 @@ window.ADV = {
       final: 'fanculo today nothing 👍'
     },
 
-    6: {
+    5: {
       type: 'video',
       file: 'media/video/06.mp4',
       poster: 'poster',
       note: 'note'
     },
 
-    7: {
+    15: {
       type: 'song',
       file: 'media/audio/07.mp3',
       title: 'Adan y Eva',
@@ -134,7 +134,7 @@ window.ADV = {
       coordinates: '51,96433° N, 7,61176° E'
     },
 
-    12: {
+    18: {
     type: 'song',
     file: 'media/audio/12.mp3',
     title: 'Wonderwall',
@@ -165,7 +165,7 @@ window.ADV = {
     },
 
     // Foto recortada: zoom y punto (x, y en %) de la zona que se ve al principio.
-    15: {
+    23: {
       type: 'cropped',
       file: 'media/img/15-1.jpg',
       revealFile: 'media/img/15.jpg',
@@ -177,7 +177,7 @@ window.ADV = {
       success: 'soo easy for you'
     },
 
-    16: {
+    12: {
       type: 'cropped',
       file: 'media/img/16-1.png',
       revealFile: 'media/img/16.jpeg',
@@ -201,7 +201,7 @@ window.ADV = {
       success: 'too smart'
     },
 
-    18: {
+    16: {
       type: 'photo',
       file: 'media/img/18.gif',
       caption: ''
@@ -236,7 +236,10 @@ window.ADV = {
       message: 'I miss you so much'
     },
 
-    23: { type: 'pending', nota: 'Día especial' },
+    6: {
+      type: 'postit',
+      message: '✈️'
+    },
 
     24: {
       type: 'message',
