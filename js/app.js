@@ -1500,5 +1500,22 @@ R.film = (b, d) => {
   onClose(stop);
 };
 
+R.mapPhoto = (b, d) => {
+  const section = el('section', 'map-photo');
+
+  const img = new Image();
+  img.src = d.file;
+  img.alt = 'Mapa';
+
+  img.onerror = () => {
+    img.alt = 'No se ha podido cargar el mapa: ' + d.file;
+  };
+
+  const label = el('p', 'map-photo__label', d.label || 'Coordinates');
+  const coords = el('p', 'map-photo__coords', d.coordinates || '');
+
+  section.append(img, label, coords);
+  b.appendChild(section);
+};
 
 })();
