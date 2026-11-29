@@ -204,46 +204,71 @@ main { position: relative; z-index: 1; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
 /* ---------- Ampliar y descargar fotos / GIF ---------- */
-.photo img {
+
+.photo-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
 }
 
-.photo-modal {
+.photo-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fondo del ampliador */
+.photo-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1rem calc(env(safe-area-inset-bottom) + 1rem);
+  background: rgba(13, 5, 8, .97);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.photo-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Contenido */
+.photo-lightbox__panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: calc(env(safe-area-inset-top) + 1.2rem) 1rem calc(env(safe-area-inset-bottom) + 1.2rem);
-  background: rgba(13, 5, 8, .97);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .25s ease, visibility .25s ease;
+  width: 100%;
+  max-height: 100%;
 }
 
-.photo-modal.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-.photo-modal__image {
+.photo-lightbox__image {
   display: block;
   width: auto;
   height: auto;
-  max-width: 94vw;
-  max-height: calc(100dvh - 8.5rem);
+  max-width: 96vw;
+  max-height: calc(100dvh - 8rem);
   object-fit: contain;
   border-radius: 3px;
-  box-shadow: 0 12px 50px rgba(0, 0, 0, .35);
 }
 
-.photo-modal__close {
+/* Cerrar */
+.photo-lightbox__close {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + .65rem);
-  right: 1rem;
+  top: -3.5rem;
+  right: 0;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -253,18 +278,17 @@ main { position: relative; z-index: 1; }
   border-radius: 50%;
   color: var(--gold);
   background: rgba(26, 7, 13, .85);
-  font-family: Arial, sans-serif;
-  font-size: 2rem;
-  line-height: 1;
+  font-size: 1.5rem;
 }
 
-.photo-modal__actions {
+/* Descargar */
+.photo-lightbox__actions {
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-.photo-modal__download {
+.photo-lightbox__download {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,20 +303,6 @@ main { position: relative; z-index: 1; }
   text-decoration: none;
 }
 
-.photo-modal__download:active {
-  opacity: .8;
-}
-
-@media (max-width: 480px) {
-  .photo-modal {
-    gap: .8rem;
-  }
-
-  .photo-modal__image {
-    max-width: 96vw;
-    max-height: calc(100dvh - 7.5rem);
-  }
-}
 /* ---------- Adivina la canción ---------- */
 .song-quiz { width: 100%; max-width: 34rem; margin: 0 auto; }
 .song-quiz__card {
