@@ -25,7 +25,8 @@ window.ADV = {
   // Pantalla de bienvenida (solo se ve la primera vez que entra).
   intro: {
     titulo: 'For Emilia ⭒',
-    texto: '❤️👃',
+    texto: 'te quiero muchisimo  \n mi manchi mucho \n ❤️👃',
+
     boton: 'Enter'
   },
 
@@ -34,7 +35,7 @@ window.ADV = {
       type: 'message',
       mode: 'lines',
       title: '',
-      text: ['Hallo Emilia⭒👃  I stole your idea jajaj…i have been preparing this because i wanted to give you something but ist ein bisschen difficile do that.. I guess this is the only way. Dont expect too much it was dificult im not too creative jajajj ']
+      text: ['Hallo Emilia⭒👃  I stole your idea jajaj…i have been preparing this gift because i wanted to give you something but ist ein bisschen difficile do that.. I guess this is the only way. I hope you like but dont expect too much it was dificult im not too creative jajajj. Mi manchi demasiado, te quiero mucho❤️']
     },
 
     2: {
@@ -58,7 +59,7 @@ window.ADV = {
     'media/img/03-5.jpg'
   ],
   caption: '',
-  stackHint: 'Toca la foto para descubrir la siguiente'
+  stackHint: 'Touch'
 },
 
     4: {
@@ -149,7 +150,7 @@ window.ADV = {
       type: 'video',
       file: 'media/video/13.MOV',
       poster: '',
-      note: ''
+      note: '...'
     },
 
     // Segundo día en blanco, con otra apariencia para que no se repita el truco.
@@ -161,7 +162,7 @@ window.ADV = {
       duracion: '3:24',
       carga: 2,
       espera: 1,
-      final: 'Te echo mucho de menos'
+      final: 'Te echo mucho de menos😔❤️'
     },
 
     // Foto recortada: zoom y punto (x, y en %) de la zona que se ve al principio.
@@ -238,7 +239,7 @@ window.ADV = {
 
     6: {
       type: 'postit',
-      message: 'you shall take ✈️ you decide'
+      message: 'you shall take ✈️ i cant waitt to see you again'
     },
 
     24: {

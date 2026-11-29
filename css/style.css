@@ -909,3 +909,7 @@ main { position: relative; z-index: 1; }
     transform: rotate(-3deg);
   }
 }
+/* Respetar saltos de línea en la intro */
+#introText {
+  white-space: pre-line;
+}

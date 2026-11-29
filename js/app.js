@@ -857,7 +857,7 @@
       const download = el(
         'a',
         'photo-lightbox__download',
-        'Descargar ' + (isGif ? 'GIF' : 'image')
+        'Download ' + (isGif ? 'GIF' : 'image')
       );
 
       download.href = files[0];
