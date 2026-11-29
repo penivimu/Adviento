@@ -80,7 +80,7 @@ window.ADV = {
       type: 'video',
       file: 'media/video/06.mp4',
       poster: 'poster',
-      note: 'note'
+      note: 'so reflexive video...'
     },
 
     15: {
@@ -124,7 +124,7 @@ window.ADV = {
         'media/img/10-8.JPG'
       ],
       interval: 2500,
-      title: 'Our little movie'
+      title: 'lecco'
     },
 
     11: {
@@ -159,9 +159,9 @@ window.ADV = {
       title: 'TODO: título creíble',
       artist: 'TODO: artista creíble',
       duracion: '3:24',
-      carga: 7,
-      espera: 4,
-      final: 'TODO: frase final'
+      carga: 2,
+      espera: 1,
+      final: 'Te echo mucho de menos'
     },
 
     // Foto recortada: zoom y punto (x, y en %) de la zona que se ve al principio.
@@ -172,7 +172,7 @@ window.ADV = {
       zoom: 1,
       x: 50,
       y: 50,
-      question: '¿Qué es?',
+      question: 'Which city?',
       answer: ['Bellagio'],
       success: 'soo easy for you'
     },
@@ -184,7 +184,7 @@ window.ADV = {
       zoom: 1,
       x: 50,
       y: 50,
-      question: '¿Qué es?',
+      question: 'Which place?',
       answer: ['Star'],
       success: 'too smart'
     },
@@ -196,7 +196,7 @@ window.ADV = {
       zoom: 1,
       x: 50,
       y: 50,
-      question: '¿Qué es?',
+      question: 'Which city',
       answer: ['Koln','köln'],
       success: 'too smart'
     },
@@ -238,7 +238,7 @@ window.ADV = {
 
     6: {
       type: 'postit',
-      message: 'you shall take ✈️'
+      message: 'you shall take ✈️ you decide'
     },
 
     24: {

@@ -118,7 +118,7 @@
     const b = el('button', 'door');
     b.type = 'button';
     b.dataset.n = n;
-    b.setAttribute('aria-label', 'Día ' + n);
+    b.setAttribute('aria-label', 'Day ' + n);
     b.appendChild(el('span', '', n));
     grid.appendChild(b);
   }
@@ -146,8 +146,8 @@
     if (n > todayNumber()) {
       const d = dateOf(n);
       toast(
-        'Aún no. Se abre el ' +
-        d.getDate() + ' de ' + MESES[d.getMonth()]
+        'Not yet. Wait until the ' +
+        d.getDate() + ' of ' + MESES[d.getMonth()]
       );
       return;
     }
@@ -179,7 +179,7 @@
 
     if (t < 1) {
       target = startDate;
-      label = 'Empieza en ';
+      label = 'Starts in ';
     } else {
       const n = new Date();
 
@@ -189,7 +189,7 @@
         n.getDate() + 1
       );
 
-      label = 'Siguiente casilla en ';
+      label = 'Next in ';
     }
 
     const s = Math.max(
@@ -325,7 +325,7 @@
     a.preload = 'metadata';
     a.src = d.file;
 
-    const btn = el('button', 'btn', label || 'Reproducir');
+    const btn = el('button', 'btn', label || 'Play');
     btn.type = 'button';
 
     const bar = el('input', 'seek');
@@ -333,7 +333,7 @@
     bar.min = 0;
     bar.max = 1000;
     bar.value = 0;
-    bar.setAttribute('aria-label', 'Posición');
+    bar.setAttribute('aria-label', 'Position');
 
     const time = el('div', 'time', '0:00');
     const err = el('p', 'dev');
@@ -350,7 +350,7 @@
     btn.onclick = () => {
       if (a.paused) {
         a.play().catch(() => {
-          err.textContent = 'No se puede reproducir ' + d.file;
+          err.textContent = 'Error cannot play ' + d.file;
         });
       } else {
         a.pause();
@@ -358,15 +358,15 @@
     };
 
     a.onplay = () => {
-      btn.textContent = 'Pausar';
+      btn.textContent = 'Pause';
     };
 
     a.onpause = () => {
-      btn.textContent = label || 'Reproducir';
+      btn.textContent = label || 'Play';
     };
 
     a.onended = () => {
-      btn.textContent = label || 'Reproducir';
+      btn.textContent = label || 'Play';
       bar.value = 0;
     };
 
@@ -374,7 +374,7 @@
     a.onloadedmetadata = update;
 
     a.onerror = () => {
-      err.textContent = 'Falta el archivo ' + d.file;
+      err.textContent = 'Not found ' + d.file;
     };
 
     bar.oninput = () => {
@@ -412,7 +412,7 @@
       input.placeholder = d.placeholder;
     }
 
-    const btn = el('button', 'btn', 'Comprobar');
+    const btn = el('button', 'btn', 'Check');
     btn.type = 'button';
 
     const msg = el('p', 'feedback');
@@ -442,7 +442,7 @@
 
       fails++;
 
-      msg.textContent = d.wrong || 'Esa no.';
+      msg.textContent = d.wrong || 'Not that.';
 
       input.classList.remove('shake');
       void input.offsetWidth;
@@ -547,13 +547,13 @@
 
     const play = el('button', 'song-quiz__play');
     play.type = 'button';
-    play.setAttribute('aria-label', 'Escuchar fragmento');
+    play.setAttribute('aria-label', 'listen');
     play.innerHTML = '<span aria-hidden="true">▶</span>';
 
     const prompt = el(
       'p',
       'song-quiz__prompt',
-      d.prompt || '¿Qué canción es?'
+      d.prompt || 'Guess the song'
     );
 
     const input = el('input', 'field song-quiz__input');
@@ -562,10 +562,10 @@
     input.autocapitalize = 'none';
     input.spellcheck = false;
     input.placeholder =
-      d.placeholder || 'Escribe el título de la canción';
-    input.setAttribute('aria-label', 'Título de la canción');
+      d.placeholder || 'Write the song name';
+    input.setAttribute('aria-label', 'Song name');
 
-    const check = el('button', 'btn song-quiz__check', 'Comprobar');
+    const check = el('button', 'btn song-quiz__check', 'Check');
     check.type = 'button';
 
     const feedback = el('p', 'feedback song-quiz__feedback');
@@ -606,7 +606,7 @@
         if (result && typeof result.catch === 'function') {
           result.catch(() => {
             feedback.textContent =
-              'No se ha podido reproducir el fragmento.';
+              'Error. cannot play sound';
           });
         }
 
@@ -694,14 +694,14 @@
 
       const toggle = el('button', 'song-quiz__toggle', 'Ⅱ');
       toggle.type = 'button';
-      toggle.setAttribute('aria-label', 'Pausar canción');
+      toggle.setAttribute('aria-label', 'Pause Song');
 
       const timeline = el('input', 'song-quiz__timeline');
       timeline.type = 'range';
       timeline.min = 0;
       timeline.max = 1000;
       timeline.value = 0;
-      timeline.setAttribute('aria-label', 'Progreso de la canción');
+      timeline.setAttribute('aria-label', 'Song length');
 
       const clock = el('span', 'song-quiz__clock', '0:00');
 
@@ -718,7 +718,7 @@
         toggle.textContent = playing ? 'Ⅱ' : '▶';
         toggle.setAttribute(
           'aria-label',
-          playing ? 'Pausar canción' : 'Reproducir canción'
+          playing ? 'Pausar canción' : 'play song'
         );
       };
 
@@ -781,7 +781,7 @@
         reveal();
       } else {
         feedback.textContent =
-          d.wrong || 'No es esa. ¡Prueba otra vez!';
+          d.wrong || 'Incorrect';
 
         input.classList.remove('shake');
         void input.offsetWidth;
@@ -802,7 +802,7 @@
     });
   };
 
-  R.voice = (b, d) => player(b, d, 'Escuchar');
+  R.voice = (b, d) => player(b, d, 'Listen');
 
   R.photo = (b, d) => {
     const files = Array.isArray(d.photos) && d.photos.length
@@ -818,10 +818,10 @@
       const trigger = el('button', 'photo-trigger');
 
       trigger.type = 'button';
-      trigger.setAttribute('aria-label', 'Ampliar imagen');
+      trigger.setAttribute('aria-label', 'Zoom photo');
 
       const img = new Image();
-      img.alt = d.alt || d.caption || 'Imagen del calendario';
+      img.alt = d.alt || d.caption || 'Image calendar';
 
       img.onload = () => fig.classList.add('in');
 
@@ -838,13 +838,13 @@
       const lightbox = el('div', 'photo-lightbox');
       lightbox.setAttribute('role', 'dialog');
       lightbox.setAttribute('aria-modal', 'true');
-      lightbox.setAttribute('aria-label', 'Imagen ampliada');
+      lightbox.setAttribute('aria-label', ' photo');
 
       const panel = el('div', 'photo-lightbox__panel');
 
-      const close = el('button', 'photo-lightbox__close', 'Cerrar');
+      const close = el('button', 'photo-lightbox__close', 'Close');
       close.type = 'button';
-      close.setAttribute('aria-label', 'Cerrar imagen ampliada');
+      close.setAttribute('aria-label', 'Close photo');
 
       const largeImg = new Image();
       largeImg.className = 'photo-lightbox__image';
@@ -857,14 +857,14 @@
       const download = el(
         'a',
         'photo-lightbox__download',
-        'Descargar ' + (isGif ? 'GIF' : 'imagen')
+        'Descargar ' + (isGif ? 'GIF' : 'image')
       );
 
       download.href = files[0];
 
       download.setAttribute(
         'download',
-        (files[0].split('/').pop() || 'imagen').split(/[?#]/)[0]
+        (files[0].split('/').pop() || 'image').split(/[?#]/)[0]
       );
 
       const closeLightbox = () => {
@@ -939,7 +939,7 @@
       }
 
       fig.appendChild(
-        el('p', 'photo-hint', 'Pulsa la imagen para ampliarla')
+        el('p', 'photo-hint', 'Touch to zoom')
       );
 
       b.appendChild(fig);
@@ -974,7 +974,7 @@
 
       image.onerror = () => {
         card.classList.add('photo-stack__card--error');
-        card.textContent = 'No se encontró ' + file;
+        card.textContent = 'Not found ' + file;
       };
 
       image.src = file;
@@ -1044,7 +1044,7 @@
     const instruction = el(
       'p',
       'photo-stack__hint',
-      d.stackHint || 'Toca la foto para descubrir la siguiente'
+      d.stackHint || 'Click'
     );
 
     const footer = el('div', 'photo-stack__footer');
@@ -1085,19 +1085,19 @@
     board.setAttribute('role', 'group');
     board.setAttribute(
       'aria-label',
-      'Puzzle de ' + rows + ' por ' + cols + ' piezas'
+      'Puzzle of ' + rows + ' by ' + cols + ' pieces'
     );
 
     const status = el(
       'p',
       'tile-puzzle__status',
-      d.instruction || 'Toca una pieza junto al hueco para moverla'
+      d.instruction || 'Touch to complete'
     );
 
     const count = el(
       'p',
       'tile-puzzle__count',
-      '0 movimientos'
+      '0 movements'
     );
 
     const tiles = Array.from(
@@ -1186,14 +1186,14 @@
           );
         } else {
           button.removeAttribute('style');
-          button.setAttribute('aria-label', 'Hueco vacío');
+          button.setAttribute('aria-label', 'gap');
         }
 
         button.textContent = '';
       });
 
       count.textContent =
-        moves + (moves === 1 ? ' movimiento' : ' movimientos');
+        moves + (moves === 1 ? ' movement' : ' movements');
     };
 
     const solved = () => {
@@ -1205,7 +1205,7 @@
       draw();
 
       board.classList.add('is-complete');
-      status.textContent = d.success || '¡Lo has conseguido!';
+      status.textContent = d.success || 'Well done, was difficult';
 
       const reveal = el('div', 'tile-puzzle__success');
       reveal.textContent = d.successText || '❤️';
@@ -1249,7 +1249,7 @@
 
     image.onerror = () => {
       status.textContent =
-        'No se ha podido cargar la imagen: ' + d.file;
+        'cannot show the photo: ' + d.file;
     };
 
     image.src = d.file;
@@ -1266,11 +1266,11 @@
     const box = el('div', 'msg center');
 
     box.appendChild(
-      el('h2', 'title', d.title || 'Próximamente')
+      el('h2', 'title', d.title || 'Future')
     );
 
     box.appendChild(
-      el('p', 'p', d.nota || 'Este día todavía está por descubrir.')
+      el('p', 'p', d.nota || 'doesnt load')
     );
 
     b.appendChild(box);
@@ -1308,7 +1308,7 @@
     const box = el('div', 'crop');
     const img = new Image();
 
-    img.alt = 'Fotografía misteriosa';
+    img.alt = 'Photo misteriosa';
     img.src = d.file;
 
     img.style.transformOrigin =
@@ -1328,10 +1328,10 @@
 
       const real = new Image();
       real.className = 'cropped-reveal';
-      real.alt = 'Fotografía completa';
+      real.alt = 'photo complete';
 
       real.onerror = () => {
-        box.appendChild(el('p', 'dev', 'No se encontró ' + d.revealFile));
+        box.appendChild(el('p', 'dev', 'not found ' + d.revealFile));
       };
 
       real.src = d.revealFile;
@@ -1356,7 +1356,7 @@
 
     bar.appendChild(progress);
 
-    const label = el('p', 'sub', 'Cargando...');
+    const label = el('p', 'sub', 'Loading...');
 
     content.append(label, bar);
     fake.appendChild(content);
@@ -1379,7 +1379,7 @@
       } else {
         label.textContent = '99%';
         later(() => {
-          label.textContent = d.final || 'Hoy no hay nada.';
+          label.textContent = d.final || 'Nothing today.';
         }, wait * 1000);
       }
     };
@@ -1404,7 +1404,7 @@
 
     introTitle.textContent = welcome.titulo || '';
     introText.textContent = welcome.texto || '';
-    introBtn.textContent = welcome.boton || 'Entrar';
+    introBtn.textContent = welcome.boton || 'Enter';
 
     let alreadyVisited = false;
 
@@ -1528,7 +1528,7 @@ R.mapPhoto = (b, d) => {
   img.alt = 'Mapa';
 
   img.onerror = () => {
-    img.alt = 'No se ha podido cargar el mapa: ' + d.file;
+    img.alt = 'Cannot show: ' + d.file;
   };
 
   const label = el('p', 'map-photo__label', d.label || 'Coordinates');
