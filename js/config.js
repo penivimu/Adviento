@@ -234,12 +234,12 @@ window.ADV = {
 
     9: {
       type: 'postit',
-      message: 'I miss you so much, i want to give you abrazo und beso❤️'
+      message: 'Mi manchi mucho, i want to give you abrazo und beso❤️'
     },
 
     6: {
       type: 'postit',
-      message: 'you shall take ✈️ i cant waitt to see you again'
+      message: 'you shall take ✈️ \n I cant waitt to plan travels with you'
     },
 
     24: {
