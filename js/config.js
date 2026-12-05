@@ -170,7 +170,7 @@ window.ADV = {
     23: {
       type: 'cropped',
       file: 'media/img/15-1.jpg',
-      revealFile: 'media/img/15.jpg',
+      revealFile: 'media/img/15.JPG',
       zoom: 1,
       x: 50,
       y: 50,
@@ -204,9 +204,10 @@ window.ADV = {
     },
 
     16: {
-      type: 'photo',
-      file: 'media/img/18.gif',
-      caption: ''
+      type: 'video',
+      file: 'media/video/rosa vertical.mp4',
+      poster: '',
+      note: 'Informatic boy'
     },
 
     19: {
