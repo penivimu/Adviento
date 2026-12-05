@@ -1559,7 +1559,7 @@ R.download = (b, d) => {
   const icon = el('span', 'download-icon', '↓');
   icon.setAttribute('aria-hidden', 'true');
 
-  const label = el('span', '', 'Download PDF');
+  const label = el('span', '', 'Download');
 
   link.append(icon, label);
   section.append(message, link);
