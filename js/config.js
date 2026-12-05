@@ -205,7 +205,7 @@ window.ADV = {
 
     16: {
       type: 'video',
-      file: 'media/video/rosa vertical.mp4',
+      file: 'media/video/rosa vertical_compr.mp4',
       poster: '',
       note: 'Informatic boy'
     },
