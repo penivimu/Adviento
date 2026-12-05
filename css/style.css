@@ -913,3 +913,44 @@ main { position: relative; z-index: 1; }
 #introText {
   white-space: pre-line;
 }
+
+/* ---------- Descarga PDF ---------- */
+
+.download-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.download-message {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  padding: .85rem 1.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--gold);
+  font-family: var(--serif);
+  text-decoration: none;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.download-button:active {
+  transform: scale(.96);
+  opacity: .8;
+}
+
+.download-icon {
+  font-size: 1.4rem;
+  font-weight: bold;
+}

@@ -1547,4 +1547,23 @@ R.postit = (b, d) => {
   b.appendChild(container);
 };
 
+R.download = (b, d) => {
+  const section = el('div', 'download-content');
+
+  const message = el('p', 'download-message', d.text);
+  const link = el('a', 'download-button');
+
+  link.href = d.file;
+  link.download = d.filename || d.file.split('/').pop();
+
+  const icon = el('span', 'download-icon', '↓');
+  icon.setAttribute('aria-hidden', 'true');
+
+  const label = el('span', '', 'Download PDF');
+
+  link.append(icon, label);
+  section.append(message, link);
+  b.appendChild(section);
+};
+
 })();

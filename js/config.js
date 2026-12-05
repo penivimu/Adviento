@@ -96,9 +96,10 @@ window.ADV = {
     },
 
     8: {
-      type: 'message',
-      mode: 'lines',
-      text: ['TODO: mensaje 1.']
+      type: 'download',
+      text: "I'm sure you will enjoy it jajajajaj",
+      file: 'media/pdf/documento.pdf',
+      filename: 'documento.pdf'
     },
 
     22: {
