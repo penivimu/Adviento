@@ -91,7 +91,7 @@ window.ADV = {
       answer: ['Adan y eva'],
       artist: 'Paulo Londra',
       cover: 'media/img/07.jpeg',
-      start: 163,
+      start: 162,
       duration: 2
     },
 
